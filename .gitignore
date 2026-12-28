@@ -1,0 +1,6 @@
+# Downloaded tools (recreated by install.sh / install.cmd)
+/linux/tools/
+/windows/tools/
+
+__pycache__/
+*.pyc

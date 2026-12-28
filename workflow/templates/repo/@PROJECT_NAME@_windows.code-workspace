@@ -1,0 +1,14 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "cmake.cmakePath": "${workspaceFolder}/toolchain/windows/tools/cmake/bin/cmake.exe",
+        "terminal.integrated.defaultProfile.windows": "Command Prompt",
+        "terminal.integrated.env.windows": {
+            "PATH": "${workspaceFolder}/toolchain/windows/tools/gcc/bin;${workspaceFolder}/toolchain/windows/tools/cmake/bin;${workspaceFolder}/toolchain/windows/tools/ninja;${env:PATH}"
+        }
+    }
+}

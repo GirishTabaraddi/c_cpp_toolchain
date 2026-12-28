@@ -1,0 +1,52 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": { "major": 3, "minor": 25, "patch": 0 },
+
+    "configurePresets": [
+        {
+            "name": "base",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/${presetName}",
+            "cacheVariables": {
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+            }
+        },
+        {
+            "name": "linux-base",
+            "hidden": true,
+            "inherits": "base",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+            "toolchainFile": "${sourceDir}/toolchain/linux/toolchain.cmake",
+            "environment": {
+                "PATH": "${sourceDir}/toolchain/linux/tools/cmake/bin${pathListSep}${sourceDir}/toolchain/linux/tools/ninja${pathListSep}${sourceDir}/toolchain/linux/tools/gcc/bin${pathListSep}$penv{PATH}"
+            }
+        },
+        {
+            "name": "windows-base",
+            "hidden": true,
+            "inherits": "base",
+            "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+            "toolchainFile": "${sourceDir}/toolchain/windows/toolchain.cmake",
+            "environment": {
+                "PATH": "${sourceDir}/toolchain/windows/tools/gcc/bin${pathListSep}${sourceDir}/toolchain/windows/tools/cmake/bin${pathListSep}${sourceDir}/toolchain/windows/tools/ninja${pathListSep}$penv{PATH}"
+            }
+        },
+
+        { "name": "linux-debug",     "inherits": "linux-base",   "displayName": "Linux (GCC) Debug",
+          "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+        { "name": "linux-release",   "inherits": "linux-base",   "displayName": "Linux (GCC) Release",
+          "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+        { "name": "windows-debug",   "inherits": "windows-base", "displayName": "Windows (MinGW-w64 GCC) Debug",
+          "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" } },
+        { "name": "windows-release", "inherits": "windows-base", "displayName": "Windows (MinGW-w64 GCC) Release",
+          "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } }
+    ],
+
+    "buildPresets": [
+        { "name": "linux-debug",     "configurePreset": "linux-debug" },
+        { "name": "linux-release",   "configurePreset": "linux-release" },
+        { "name": "windows-debug",   "configurePreset": "windows-debug" },
+        { "name": "windows-release", "configurePreset": "windows-release" }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "_comment": "Used only by check_updates / update. 'assets' are regexes matched against the release's file names per OS; (?P<v>...) captures the version. 'checksums' is the publisher's checksum file ({asset}, {version}, {tag} are replaced). sysroot is pinned by hand.",
+
+    "python": {
+        "repo": "astral-sh/python-build-standalone",
+        "checksums": "SHA256SUMS",
+        "assets": {
+            "linux":   "^cpython-(?P<v>3\\.14\\.\\d+)\\+\\d+-x86_64-unknown-linux-gnu-install_only\\.tar\\.gz$",
+            "windows": "^cpython-(?P<v>3\\.14\\.\\d+)\\+\\d+-x86_64-pc-windows-msvc-install_only\\.tar\\.gz$"
+        }
+    },
+    "cmake": {
+        "repo": "Kitware/CMake",
+        "checksums": "cmake-{version}-SHA-256.txt",
+        "assets": {
+            "linux":   "^cmake-\\d+\\.\\d+\\.\\d+-linux-x86_64\\.tar\\.gz$",
+            "windows": "^cmake-\\d+\\.\\d+\\.\\d+-windows-x86_64\\.zip$"
+        }
+    },
+    "ninja": {
+        "repo": "ninja-build/ninja",
+        "assets": {
+            "linux":   "^ninja-linux\\.zip$",
+            "windows": "^ninja-win\\.zip$"
+        }
+    },
+    "gcc": {
+        "repo": "xpack-dev-tools/gcc-xpack",
+        "checksums": "{asset}.sha",
+        "assets": {
+            "linux":   "^xpack-gcc-(?P<v>\\d+\\.\\d+\\.\\d+-\\d+)-linux-x64\\.tar\\.gz$",
+            "windows": "^xpack-gcc-(?P<v>\\d+\\.\\d+\\.\\d+-\\d+)-win32-x64\\.zip$"
+        }
+    }
+}

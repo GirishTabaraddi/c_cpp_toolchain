@@ -1,0 +1,14 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "cmake.cmakePath": "${workspaceFolder}/toolchain/linux/tools/cmake/bin/cmake",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.env.linux": {
+            "PATH": "${workspaceFolder}/toolchain/linux/tools/cmake/bin:${workspaceFolder}/toolchain/linux/tools/ninja:${workspaceFolder}/toolchain/linux/tools/gcc/bin:${env:PATH}"
+        }
+    }
+}

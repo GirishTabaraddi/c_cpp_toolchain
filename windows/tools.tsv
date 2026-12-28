@@ -1,0 +1,8 @@
+# Windows (x64) tools. One archive per line, tab separated. Edit with 'update.cmd' / 'ws tools pin', not by hand where possible.
+# name	version	sha256	root	path	url
+#   root: folders to strip from the archive (number) or the folder prefix to extract (path)
+#   path: folders (inside tools/<name>) added to PATH, ';' separated, '-' for none
+python	3.14.11	39653187e85c3a2adb2367e20129da5f8a643625ff2d4b39296d865d9ce088e9	1	.	https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.14.11%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz
+cmake	4.5.2	146cb18047db605762c0ac1297fc52236d6d03ac0b866a40bbd680534d96d01d	1	bin	https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-windows-x86_64.zip
+ninja	1.13.2	07fc8261b42b20e71d1720b39068c2e14ffcee6396b76fb7a795fb460b78dc65	0	.	https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip
+gcc	15.2.0-1	be18e491c8da564f0b923d29ca0ffc8927f4a51c883d5827a8eb9c3d5386c5b0	1	bin	https://github.com/xpack-dev-tools/gcc-xpack/releases/download/v15.2.0-1/xpack-gcc-15.2.0-1-win32-x64.zip
